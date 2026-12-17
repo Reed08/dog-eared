@@ -2,6 +2,8 @@
 
 Search for a book and meet the dog breed that matches it.
 
+> **This is a demo, not a production app.** It was made to get people excited about making simple websites with APIs. To keep things simple, its security is naive, and it isn't suitable for deployment.
+
 ## How it works
 
 1. `index.js` searches Google Books.
@@ -31,7 +33,7 @@ Then start a local server and open http://localhost:8080:
 npx live-server
 ```
 
-Keys in `env.js` are visible to anyone who can load the page, so keep this local or restrict them before deploying.
+Keys in `env.js` are visible to anyone who can load the page, so only run this locally. Don't deploy it as is.
 
 ## CORS and the proxy
 
