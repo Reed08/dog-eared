@@ -4,14 +4,30 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="styles.css" />
-        <script type="module" src="match.js" defer></script>
+        <script type="module" src="match.js"></script>
         <title>Dog Eared</title>
     </head>
     <body>
         <div id="root">
             <h1>Dog Eared</h1>
-            <p id="match-p"></p>
-            <p id="match-status" role="status"></p>
+            <p id="match-status">Finding your dog...</p>
+
+            <div id="match" hidden>
+                <section class="card">
+                    <h2 id="book-title"></h2>
+                    <img id="book-cover" alt="Book cover" />
+                    <p id="book-description"></p>
+                </section>
+
+                <section class="card">
+                    <h2 id="breed-name"></h2>
+                    <img id="dog-photo" />
+                    <p><small id="photo-credit"></small></p>
+                    <p>Matched on:</p>
+                    <ul id="adjectives"></ul>
+                </section>
+            </div>
+
             <button id="back-btn">Back</button>
         </div>
     </body>

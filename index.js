@@ -22,12 +22,14 @@ async function searchBook(searchTerm) {
 
     const result = await response.json();
     return result.items
-      .filter((x) => x.volumeInfo.description)
+      .filter((x) => x.volumeInfo.description?.length >= 200)
       .map((x) => {
+        const info = x.volumeInfo;
         return {
-          title: x.volumeInfo.title,
-          authors: x.volumeInfo.authors.join(", "),
-          description: x.volumeInfo.description,
+          title: info.title,
+          authors: info.authors?.join(", ") ?? "Unknown author",
+          description: info.description,
+          cover: info.imageLinks?.thumbnail.replace("http:", "https:"),
         };
       });
   } catch (error) {
@@ -36,28 +38,20 @@ async function searchBook(searchTerm) {
 }
 
 function displayResult() {
-  // Prep
-  resultP.style.display = "block";
-  resultUl.style.display = "none";
+  resultP.hidden = false;
+  resultUl.hidden = true;
   resultUl.replaceChildren();
   resultP.textContent = "Searching...";
 
-  // Hide others
-  form.style.display = "none";
-
-  // Show
-  resultDiv.style.display = "block";
+  form.hidden = true;
+  resultDiv.hidden = false;
 }
 
 function displaySearch() {
-  // Prep
   titleInput.value = "";
 
-  // Hide others
-  resultDiv.style.display = "none";
-
-  // Show
-  form.style.display = "flex";
+  resultDiv.hidden = true;
+  form.hidden = false;
 }
 
 form.addEventListener("submit", async (event) => {
@@ -66,14 +60,18 @@ form.addEventListener("submit", async (event) => {
   const searchResults = searchBook(title);
   displayResult();
   searchResults.then((res) => {
-    if (res) {
-      resultP.style.display = "none";
-      resultUl.style.display = "block";
+    if (res && res.length > 0) {
+      resultP.hidden = true;
+      resultUl.hidden = false;
       for (const book of res) {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = `/match.html?d=${book.description}`;
+        a.href = "match.html";
         a.textContent = `${book.title} by ${book.authors}`;
+        // Remember the chosen book so the match page can read it
+        a.addEventListener("click", () => {
+          sessionStorage.setItem("book", JSON.stringify(book));
+        });
         li.appendChild(a);
         resultUl.appendChild(li);
       }
